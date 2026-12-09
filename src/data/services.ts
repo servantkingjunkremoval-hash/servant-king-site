@@ -665,12 +665,13 @@ export const services: Service[] = [
     cardLabel: 'Pool Removal',
     cardIcon: 'pool',
     cardImage: '/images/pool-spa-removal.jpg',
-    heroHeadline: 'Above-Ground Pool & Pool Deck Removal.',
-    heroSubhead: 'Drain, disassemble, haul. Optional: remove the deck and restore the yard.',
-    seoTitle: 'Pool Removal Bay Area | Above-Ground & Deck Removal',
-    metaDescription: 'Above-ground pool removal, pool deck demolition, and yard restoration. CSLB C-21 licensed. Call 209-938-7407.',
-    intro: 'Pool removal is a job most homeowners DIY into a disaster. Servant King handles above-ground pools, pool decking, and surrounding hardscape with our licensed C-21 demo team.',
+    heroHeadline: 'Pool Removal & In-Ground Pool Fill-In.',
+    heroSubhead: 'Above-ground pools hauled off. In-ground pools filled in, compacted and graded. Clean site when we leave.',
+    seoTitle: 'Pool Removal & In-Ground Pool Fill-In | Bay Area & Central Valley',
+    metaDescription: 'In-ground pool fill-in, above-ground pool removal, pool deck demolition and yard restoration. CSLB C-21 licensed. Call 209-938-7407.',
+    intro: 'Pool removal is a job most homeowners DIY into a disaster. Servant King handles in-ground pool fill-ins, above-ground pools, pool decking, and surrounding hardscape with our licensed C-21 demo team.',
     highlights: [
+      'In-ground pool fill-in: filled, compacted and graded',
       'Above-ground pools (any size)',
       'Pool deck and hardscape removal',
       'CSLB C-21 licensed demolition for permanent pools',
@@ -681,10 +682,10 @@ export const services: Service[] = [
     details: [
       { heading: 'Above-ground pool removal', body: 'Drain, disassemble the frame and liner, haul. Metal frames sorted for recycling.' },
       { heading: 'Pool decking & hardscape', body: 'Wood decks, composite decks, concrete pads — we tear them out and haul.' },
-      { heading: 'In-ground pool note', body: 'Full in-ground pool excavation requires heavy equipment beyond our standard fleet. We can refer you to a partner.' }
+      { heading: 'In-ground pool fill-in', body: 'We fill the pool with clean dirt, compact it, and grade it flat, then pressure-wash the deck, side yard, sidewalk and street before we leave. See the Lathrop job below.' }
     ],
     faqs: [
-      { question: 'Do you do in-ground pool removal?', answer: 'Not directly — that is specialty excavation work. We can refer you.' }
+      { question: 'Do you fill in in-ground pools?', answer: 'Yes. We fill the pool with clean dirt, compact it, and grade it flat, and we clean up the deck and street before we leave. Call or text photos for a price.' }
     ],
     category: 'junk',
     navGroup: 'residential'
