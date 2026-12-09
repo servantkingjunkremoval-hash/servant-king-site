@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { DemoPage, type DemoCategory } from '@/components/DemoPage';
+import { POOL_FILL_JOB, type Project } from '@/data/projects';
 
-type Route = { base: DemoCategory; title: string; description: string; h1?: string; sub?: string };
+type Route = { base: DemoCategory; title: string; description: string; h1?: string; sub?: string; project?: Project };
 
 /** One route per Google Ads ad group so the headline matches the search (message match). */
 const CATEGORIES: Record<string, Route> = {
@@ -41,7 +42,8 @@ const CATEGORIES: Record<string, Route> = {
     title: 'Pool Removal & Demolition — Call for Your Price | Servant King Demolition',
     description: 'Above-ground and in-ground pool demolition and haul-off. Licensed C-21. Call for a real number.',
     h1: 'Pool Demolition — Removed, Filled, Hauled.',
-    sub: 'Above-ground or in-ground. The right equipment, the debris gone. Tap when you need it done.'
+    sub: 'Above-ground or in-ground. The right equipment, the debris gone. Tap when you need it done.',
+    project: POOL_FILL_JOB
   },
   deck: {
     base: 'exterior',
@@ -86,5 +88,5 @@ export default async function DemolitionCategoryPage({ params }: { params: Promi
   const { category } = await params;
   const r = CATEGORIES[category];
   if (!r) notFound();
-  return <DemoPage category={r.base} headline={r.h1 && r.sub ? { h1: r.h1, sub: r.sub } : undefined} />;
+  return <DemoPage category={r.base} headline={r.h1 && r.sub ? { h1: r.h1, sub: r.sub } : undefined} project={r.project} />;
 }

@@ -9,6 +9,11 @@ import { JsonLd } from '@/components/JsonLd';
 import { AnswerSummary, FactsTable, BookingSteps } from '@/components/AnswerBlock';
 import { serviceAnswer, serviceFacts, BOOKING_STEPS } from '@/lib/answerBlocks';
 import { ServiceIcon } from '@/components/ServiceIcon';
+import { ProjectGallery } from '@/components/ProjectGallery';
+import { POOL_FILL_JOB } from '@/data/projects';
+
+/** Real job galleries by service slug. */
+const SERVICE_PROJECTS: Record<string, typeof POOL_FILL_JOB> = { 'pool-removal': POOL_FILL_JOB };
 
 export function generateStaticParams() {
   return getAllServiceSlugs().map((slug) => ({ slug }));
@@ -146,6 +151,15 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
           ))}
         </div>
       </section>
+
+      {/* RECENT JOB — real photos as social proof */}
+      {SERVICE_PROJECTS[service.slug] ? (
+        <section className="bg-white pb-16 md:pb-20">
+          <div className="container-content max-w-narrow">
+            <ProjectGallery project={SERVICE_PROJECTS[service.slug]} />
+          </div>
+        </section>
+      ) : null}
 
       {/* FAQ */}
       <section className="bg-cream py-16 md:py-20">
