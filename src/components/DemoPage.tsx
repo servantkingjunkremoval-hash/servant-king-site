@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { track } from '@/lib/track';
 import { REVIEWS, GOOGLE_REVIEW_COUNT, type Review } from '@/lib/reviews';
 import { SKD } from '@/lib/brand';
+import { ProjectGallery } from '@/components/ProjectGallery';
+import type { Project } from '@/data/projects';
 
 /**
  * /demolition — the paid-search landing page for Servant King Demolition.
@@ -156,10 +158,13 @@ function postLead(payload: Record<string, unknown>) {
 
 export function DemoPage({
   category = 'general',
-  headline
+  headline,
+  project
 }: {
   category?: DemoCategory;
   headline?: { h1: string; sub: string; eyebrow?: string };
+  /** Optional real-job gallery (social proof) shown under the pricing box. */
+  project?: Project;
 }) {
   const [what, setWhat] = useState<string | null>(category === 'general' ? null : category);
   const [when, setWhen] = useState<string | null>(null);
@@ -352,6 +357,12 @@ export function DemoPage({
           </ul>
           <p className="mt-3 text-xs text-muted">Haul-off and disposal included in every number. $450 minimum. Firm price after a photo or a quick walk-through.</p>
         </section>
+
+        {project ? (
+          <div className="mt-10">
+            <ProjectGallery project={project} />
+          </div>
+        ) : null}
 
         {/* Reputation — real Google reviews */}
         <section className="mt-8" aria-label="Recent Google reviews">
