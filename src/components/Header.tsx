@@ -151,7 +151,7 @@ function MobileMenu() {
               </div>
               <div>
                 <h3 className="mb-2 text-[12px] font-semibold uppercase tracking-widest text-gold">Locations</h3>
-                <Link href="/service-areas" onClick={() => setOpen(false)} className="block py-1.5 text-[15px] text-charcoal hover:text-purple">All 44 Service Areas</Link>
+                <Link href="/service-areas" onClick={() => setOpen(false)} className="block py-1.5 text-[15px] text-charcoal hover:text-purple">All 57 Service Areas</Link>
               </div>
             </div>
 

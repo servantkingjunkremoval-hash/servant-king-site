@@ -361,52 +361,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* =================================================== LEAD MAGNET */}
-      <section className="bg-gradient-to-br from-purple to-purple-dark py-20 text-cream md:py-24">
-        <div className="container-content grid gap-10 md:grid-cols-5 md:items-center">
-          <div className="md:col-span-3">
-            <p className="eyebrow">Free Guide</p>
-            <h2 className="h2 mt-3 text-white">
-              The Bay Area Homeowner&apos;s Declutter &amp; Estate Clean-Out Guide.
-            </h2>
-            <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-cream/90">
-              A 10-page field guide we built from 350+ cleanouts across Palo Alto, Atherton, Walnut Creek, and Folsom. What to keep, what to donate, what to haul, and how to prep for a pro crew — whether that&apos;s us or someone else. Free PDF, no spam.
-            </p>
-          </div>
-          <div className="md:col-span-2">
-            <div className="rounded-xl bg-white p-6 text-charcoal shadow-2xl">
-              <h3 className="font-display text-[22px] font-semibold">Get the Free Guide</h3>
-              <p className="mt-1 text-[13px] text-muted">
-                Delivered to your inbox in 60 seconds. Unsubscribe any time.
-              </p>
-              <form
-                action={`mailto:${BRAND.emailSecondary}?subject=Declutter Guide Request`}
-                method="POST"
-                className="mt-4 space-y-3"
-              >
-                <input
-                  type="text"
-                  name="firstName"
-                  placeholder="Your first name"
-                  required
-                  className="w-full rounded-lg border border-charcoal/10 bg-cream px-4 py-3 text-[15px] placeholder:text-muted focus:border-purple focus:outline-none focus:ring-2 focus:ring-purple/20"
-                />
-                <input
-                  type="email"
-                  name="email"
-                  placeholder="you@example.com"
-                  required
-                  className="w-full rounded-lg border border-charcoal/10 bg-cream px-4 py-3 text-[15px] placeholder:text-muted focus:border-purple focus:outline-none focus:ring-2 focus:ring-purple/20"
-                />
-                <button type="submit" className="btn-gold-filled w-full">
-                  Send Me the Guide →
-                </button>
-              </form>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* =================================================== FINAL CTA */}
       <section className="bg-charcoal py-20 text-cream md:py-24">
         <div className="container-content text-center">
