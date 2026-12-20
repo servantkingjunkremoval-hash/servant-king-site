@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
-import { BRAND, telHref, smsHref } from '@/lib/brand';
+import { BRAND, telHref, smsHref, bookOnlineHref } from '@/lib/brand';
 import { services } from '@/data/services';
 
 type NavItem = { label: string; href: string };
@@ -41,7 +41,7 @@ function DropdownNav({ label, items }: { label: string; items: NavItem[] }) {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="true"
-        className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-charcoal hover:text-purple"
+        className="inline-flex items-center gap-1.5 whitespace-nowrap text-[15px] font-semibold text-charcoal hover:text-purple"
       >
         {label}
         <svg
@@ -89,7 +89,7 @@ function MobileMenu() {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Open menu"
-        className="inline-flex items-center justify-center rounded-md p-2 text-charcoal md:hidden"
+        className="inline-flex items-center justify-center rounded-md p-2 text-charcoal lg:hidden"
       >
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <line x1="3" y1="6" x2="21" y2="6" />
@@ -98,7 +98,7 @@ function MobileMenu() {
         </svg>
       </button>
       {open && (
-        <div className="fixed inset-0 z-50 bg-charcoal/60 md:hidden" onClick={() => setOpen(false)}>
+        <div className="fixed inset-0 z-50 bg-charcoal/60 lg:hidden" onClick={() => setOpen(false)}>
           <div
             className="absolute right-0 top-0 h-full w-[88%] max-w-sm overflow-y-auto bg-white p-6"
             onClick={(e) => e.stopPropagation()}
@@ -156,6 +156,9 @@ function MobileMenu() {
             </div>
 
             <div className="mt-8 space-y-3">
+              <a href={bookOnlineHref} className="btn-primary w-full">
+                Book Online
+              </a>
               <a href={telHref} className="btn-primary w-full">
                 Call {BRAND.phoneFormatted}
               </a>
@@ -232,11 +235,11 @@ export function Header() {
         <DualLogoMark />
 
         {/* Desktop nav */}
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-5 lg:flex xl:gap-7" aria-label="Main navigation">
           <DropdownNav label="Residential" items={residentialServices} />
           <DropdownNav label="Commercial" items={commercialServices} />
           <DropdownNav label="How It Works" items={howItWorksItems} />
-          <Link href="/service-areas" className="text-[15px] font-semibold text-charcoal hover:text-purple">
+          <Link href="/service-areas" className="whitespace-nowrap text-[15px] font-semibold text-charcoal hover:text-purple">
             Locations
           </Link>
         </nav>
@@ -244,16 +247,23 @@ export function Header() {
         {/* Right-side CTAs */}
         <div className="flex items-center gap-2">
           <a
+            href={bookOnlineHref}
+            className="inline-flex whitespace-nowrap rounded-lg bg-gold px-3 py-2 text-[13px] font-semibold text-charcoal transition hover:bg-gold-light sm:px-4 sm:text-[14px]"
+          >
+            Book Online
+          </a>
+          <a
             href={smsHref()}
-            className="hidden rounded-lg border-2 border-gold px-4 py-2 text-[14px] font-semibold text-gold transition hover:bg-gold hover:text-charcoal sm:inline-flex"
+            className="hidden whitespace-nowrap rounded-lg border-2 border-gold px-4 py-2 text-[14px] font-semibold text-gold transition hover:bg-gold hover:text-charcoal sm:inline-flex lg:hidden xl:inline-flex"
           >
             Text Us
           </a>
           <a
             href={telHref}
-            className="hidden rounded-lg bg-purple px-4 py-2 text-[14px] font-semibold text-white transition hover:bg-purple-dark md:inline-flex"
+            className="hidden whitespace-nowrap rounded-lg bg-purple px-4 py-2 text-[14px] font-semibold text-white transition hover:bg-purple-dark lg:inline-flex"
           >
-            Call {BRAND.phoneFormatted}
+            <span className="xl:hidden">Call Us</span>
+            <span className="hidden xl:inline">Call {BRAND.phoneFormatted}</span>
           </a>
           <MobileMenu />
         </div>

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { BRAND, telHref, smsHref, mailtoHref } from '@/lib/brand';
+import { BRAND, telHref, smsHref, mailtoHref, bookOnlineHref } from '@/lib/brand';
 import { buildMetadata } from '@/lib/metadata';
 import { QuoteForm } from '@/components/QuoteForm';
 
@@ -29,6 +29,13 @@ export default function ContactPage() {
           <div className="md:col-span-2">
             <h2 className="h2">Talk to Chris or the Crew</h2>
             <div className="mt-6 space-y-5 text-[16px] text-charcoal">
+              <div>
+                <div className="font-semibold">Book Online</div>
+                <a href={bookOnlineHref} className="btn-primary mt-2 inline-flex">
+                  Pick a Time Online
+                </a>
+                <div className="mt-1 text-[13px] text-muted">Pick the day and time that works for you.</div>
+              </div>
               <div>
                 <div className="font-semibold">Phone</div>
                 <a href={telHref} className="text-[22px] font-display font-semibold text-purple hover:text-purple-dark">
