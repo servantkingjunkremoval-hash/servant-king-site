@@ -301,3 +301,10 @@ export const smsHref = (body?: string) => {
   return `sms:+1${BRAND.phone}?&body=${encoded}`;
 };
 export const mailtoHref = `mailto:${BRAND.email}`;
+
+/**
+ * Housecall Pro online booking page. Opens in the same tab so that, once HCP
+ * redirects to /booked after a booking, the Google Ads conversion fires.
+ */
+export const bookOnlineHref =
+  'https://book.housecallpro.com/book/Servant-King-Junk-Removal--Demolition/0947f149d4d84c2eac9526af63977b50?v2=true';
